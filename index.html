@@ -120,8 +120,8 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 <article style="background: #FFFFFF; border: 1px solid #ECE5F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
 <div class="car" data-auto data-car="ballet">
 <img loading="lazy" decoding="async" src="assets/ballet1.webp" alt="Little girls in a ballet class" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/ballet2.webp" alt="Young ballet dancers in pink on stage" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/ballet3.webp" alt="Ballet dancers in blue tutus on stage" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/ballet2.webp" alt="Young ballet dancers in pink on stage" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/ballet3.webp" alt="Ballet dancers in blue tutus on stage" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
 </div>
 <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Ballet</h3><span style="font-size: 12.5px; font-weight: 600; color: #7A49C2; background: #F1EAFB; padding: 4px 10px; border-radius: 999px">From age 3</span></div>
@@ -133,8 +133,8 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 <article style="background: #FFFFFF; border: 1px solid #ECE5F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
 <div class="car" data-auto data-car="music">
 <img loading="lazy" decoding="async" src="assets/music1.webp" alt="A girl playing violin in class" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/music2.webp" alt="A girl singing with her teacher at the piano" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/music3.webp" alt="A piano student holding his Trinity exam result with his teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/music2.webp" alt="A girl singing with her teacher at the piano" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/music3.webp" alt="A piano student holding his Trinity exam result with his teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
 </div>
 <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Music</h3><span style="font-size: 12.5px; font-weight: 600; color: #4B4380; background: #EEEDF8; padding: 4px 10px; border-radius: 999px">From age 3</span></div>
@@ -146,8 +146,8 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 <article style="background: #FFFFFF; border: 1px solid #ECE5F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
 <div class="car" data-auto data-car="tkd">
 <img loading="lazy" decoding="async" src="assets/tkd1.webp" alt="A girl tying her taekwondo belt in class" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/tkd2.webp" alt="Taekwondo students with their teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<img loading="lazy" decoding="async" src="assets/tkd3.webp" alt="Taekwondo class lined up with their black belt teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/tkd2.webp" alt="Taekwondo students with their teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" data-src="assets/tkd3.webp" alt="Taekwondo class lined up with their black belt teacher" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
 </div>
 <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Taekwondo</h3><span style="font-size: 12.5px; font-weight: 600; color: #2F6447; background: #EAF3EE; padding: 4px 10px; border-radius: 999px">From age 3</span></div>
@@ -327,6 +327,7 @@ function heroShow(i,user){if(i===hcur)return;var p=hs[i];window.__heroOn(p);var 
 function heroStart(){if(rm||hs.length<2)return;clearInterval(htimer);htimer=setInterval(function(){if(!document.hidden)heroShow((hcur+1)%hs.length,false)},4500)}
 setTimeout(function(){hs.slice(1,3).forEach(function(p){var im=p.querySelector('img');if(im)im.setAttribute('fetchpriority','low');window.__heroOn(p)})},300);
 window.addEventListener('load',function(){hs.forEach(window.__heroOn)});heroStart();
+(function(){function go(root){[].forEach.call(root.querySelectorAll('img[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}var cs=document.querySelector('#classes');if(!cs)return;window.addEventListener('load',function(){go(cs)});cs.addEventListener('pointerdown',function(){go(cs)},{once:true})})();
 var qm=document.querySelector('.qmore');if(qm)qm.addEventListener('click',function(){document.querySelector('.qwrap').classList.add('qopen');qm.style.display='none'});
 document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(a){a.addEventListener('click',function(){
 if(window.fbq)fbq('track','Contact');if(window.gtag)gtag('event','whatsapp_click',{link_text:a.textContent.trim()});if(window.dataLayer)dataLayer.push({event:'whatsapp_click'})})});
